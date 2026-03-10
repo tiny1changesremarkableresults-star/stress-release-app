@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STRESS BOXING</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ========== Global Office Background ========== -->
+    <div class="global-bg"></div>
+
+    <!-- ========== Navigation ========== -->
+    <nav id="main-nav" class="hidden">
+        <div class="nav-brand" onclick="navigate('mypage')">
+            <span class="brand-text">STRESS BOXING</span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link" data-screen="mypage" onclick="navigate('mypage')">MY PAGE</a>
+            <a class="nav-link" data-screen="target-select" onclick="navigate('target-select')">BATTLE</a>
+            <a class="nav-link" data-screen="gym-shop" onclick="navigate('gym-shop')">SHOP</a>
+            <a class="nav-link" data-screen="ranking" onclick="navigate('ranking')">RANKING</a>
+            <a class="nav-link" data-screen="event" onclick="navigate('event')">EVENT</a>
+            <a class="nav-link logout-btn" onclick="logout()">LOGOUT</a>
+        </div>
+    </nav>
+
+    <!-- ========== Login Screen ========== -->
+    <div id="screen-login" class="screen active">
+        <div class="login-bg-effects">
+            <div class="bg-ring ring-1"></div>
+            <div class="bg-ring ring-2"></div>
+            <div class="bg-ring ring-3"></div>
+        </div>
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="title-glove-icon">&#x1F94A;</div>
+                <h1 class="game-title">STRESS<br>BOXING</h1>
+                <p class="game-subtitle">&#x2500;&#x2500; ストレスを、拳にのせて。&#x2500;&#x2500;</p>
+            </div>
+            <div class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-id">USER ID</label>
+                    <input type="text" id="login-id" placeholder="IDを入力" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="login-pass">PASSWORD</label>
+                    <input type="password" id="login-pass" placeholder="パスワードを入力">
+                </div>
+                <div class="form-error hidden" id="login-error">IDまたはパスワードが違います</div>
+                <button class="btn btn-primary btn-full" onclick="handleLogin()">LOG IN</button>
+                <div class="form-divider"><span>OR</span></div>
+                <button class="btn btn-ghost btn-full" onclick="showRegister()">新規登録</button>
+            </div>
+            <div class="register-form hidden" id="register-form">
+                <div class="form-group">
+                    <label for="reg-id">USER ID</label>
+                    <input type="text" id="reg-id" placeholder="IDを入力" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="reg-name">DISPLAY NAME</label>
+                    <input type="text" id="reg-name" placeholder="表示名を入力" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="reg-pass">PASSWORD</label>
+                    <input type="password" id="reg-pass" placeholder="パスワードを入力">
+                </div>
+                <div class="form-error hidden" id="register-error">入力内容を確認してください</div>
+                <button class="btn btn-primary btn-full" onclick="handleRegister()">REGISTER</button>
+                <div class="form-divider"><span>OR</span></div>
+                <button class="btn btn-ghost btn-full" onclick="showLogin()">ログインに戻る</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== My Page Screen ========== -->
+    <div id="screen-mypage" class="screen">
+        <div class="mypage-scroll">
+            <div class="mypage-container">
+                <!-- Profile Card -->
+                <div class="profile-card">
+                    <div class="avatar-frame">
+                        <div class="avatar-ring"></div>
+                        <div class="avatar-img" id="avatar-display">&#x1F44A;</div>
+                        <div class="level-badge" id="level-badge">Lv.1</div>
+                    </div>
+                    <h2 class="player-name" id="player-name">Player</h2>
+                    <div class="player-title" id="player-title">新人ボクサー</div>
+                    <!-- Aura indicator -->
+                    <div class="player-aura" id="player-aura"></div>
+                </div>
+
+                <!-- Punch Weight Hero Card -->
+                <div class="weight-hero-card">
+                    <div class="weight-hero-main">
+                        <div class="weight-icon">&#x1F4A5;</div>
+                        <div class="weight-info">
+                            <div class="weight-label">PUNCH WEIGHT</div>
+                            <div class="weight-value" id="punch-weight-display">5.0<span class="weight-unit">kg</span></div>
+                        </div>
+                    </div>
+                    <div class="weight-hero-sub">
+                        <div class="weight-sub-item">
+                            <span class="weight-sub-label">TODAY'S TOTAL</span>
+                            <span class="weight-sub-value" id="today-total-weight">0 kg</span>
+                        </div>
+                        <div class="weight-sub-divider"></div>
+                        <div class="weight-sub-item">
+                            <span class="weight-sub-label">ALL TIME</span>
+                            <span class="weight-sub-value" id="alltime-total-weight">0 kg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- XP Progress -->
+                <div class="stats-card">
+                    <div class="xp-section">
+                        <div class="xp-label">
+                            <span>EXPERIENCE</span>
+                            <span id="xp-text">0 / 500 XP</span>
+                        </div>
+                        <div class="xp-bar-track">
+                            <div class="xp-bar-fill" id="xp-bar"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Dashboard -->
+                <div class="dashboard-card">
+                    <div class="dashboard-header">
+                        <span class="dashboard-title">STATS BOOTH</span>
+                        <span class="dashboard-subtitle">戦績ダッシュボード</span>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="dash-item">
+                            <div class="dash-icon">&#x26A1;</div>
+                            <div class="dash-value" id="stat-level">1</div>
+                            <div class="dash-label">LEVEL</div>
+                        </div>
+                        <div class="dash-item">
+                            <div class="dash-icon">&#x1F44A;</div>
+                            <div class="dash-value" id="stat-ko">0</div>
+                            <div class="dash-label">TOTAL KO</div>
+                        </div>
+                        <div class="dash-item">
+                            <div class="dash-icon">&#x1F4A5;</div>
+                            <div class="dash-value" id="stat-highest-dmg">0</div>
+                            <div class="dash-label">MAX DAMAGE</div>
+                        </div>
+                        <div class="dash-item">
+                            <div class="dash-icon">&#x1F525;</div>
+                            <div class="dash-value" id="stat-max-combo">0</div>
+                            <div class="dash-label">MAX COMBO</div>
+                        </div>
+                        <div class="dash-item">
+                            <div class="dash-icon">&#x2B50;</div>
+                            <div class="dash-value" id="stat-total-xp">0</div>
+                            <div class="dash-label">TOTAL XP</div>
+                        </div>
+                        <div class="dash-item">
+                            <div class="dash-icon">&#x23F1;</div>
+                            <div class="dash-value" id="stat-playtime">00:00</div>
+                            <div class="dash-label">PLAY TIME</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Battle Button -->
+                <button class="btn btn-primary btn-large pulse-glow" onclick="navigate('target-select')">
+                    BATTLE START &#9654;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Target Selection Screen ========== -->
+    <div id="screen-target-select" class="screen">
+        <div class="target-scroll">
+            <div class="target-container">
+                <h2 class="section-title">TARGET SELECT</h2>
+                <p class="section-desc">今日、殴りたい相手は誰だ？</p>
+
+                <!-- Created Targets Section -->
+                <div class="created-targets-section hidden" id="created-targets-section">
+                    <p class="preset-label">&#x25BC; カスタムターゲット</p>
+                    <div class="created-targets-grid" id="created-targets-grid"></div>
+                </div>
+
+                <!-- Name Input -->
+                <div class="target-input-wrapper">
+                    <input type="text" id="target-name-input" placeholder="ターゲットの名前を入力..." autocomplete="off" maxlength="20">
+                </div>
+
+                <!-- Preset Targets -->
+                <div class="preset-targets">
+                    <p class="preset-label">&#x25BC; クイック選択</p>
+                    <div class="preset-grid">
+                        <button class="preset-btn" onclick="selectTarget('上司')">&#x1F454; 上司</button>
+                        <button class="preset-btn" onclick="selectTarget('先輩')">&#x1F9D1; 先輩</button>
+                        <button class="preset-btn" onclick="selectTarget('クレーマー')">&#x1F4DE; クレーマー</button>
+                        <button class="preset-btn" onclick="selectTarget('満員電車')">&#x1F683; 満員電車</button>
+                        <button class="preset-btn" onclick="selectTarget('締め切り')">&#x23F0; 締め切り</button>
+                        <button class="preset-btn" onclick="selectTarget('目覚まし時計')">&#x1F6CF; 目覚まし時計</button>
+                    </div>
+                </div>
+
+                <!-- Create New Target Button -->
+                <button class="btn btn-ghost btn-full create-target-btn" onclick="navigate('avatar-create')">
+                    &#x2795; 新規ターゲット作成（AI生成）
+                </button>
+
+                <!-- Fight Button -->
+                <button class="btn btn-danger btn-large" id="start-battle-btn" onclick="startBattle()" disabled>
+                    FIGHT &#x1F94A;
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== AI Avatar Creation Screen ========== -->
+    <div id="screen-avatar-create" class="screen">
+        <div class="avatar-create-scroll">
+            <div class="avatar-create-container">
+                <h2 class="section-title">CREATE TARGET</h2>
+                <p class="section-desc">AIがターゲットのアバターを生成します</p>
+                <div class="avatar-form" id="avatar-form">
+                    <div class="form-group">
+                        <label for="avatar-target-name">TARGET NAME</label>
+                        <input type="text" id="avatar-target-name" placeholder="ターゲットの名前を入力..." autocomplete="off" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="avatar-relationship">RELATIONSHIP</label>
+                        <select id="avatar-relationship">
+                            <option value="">選択してください</option>
+                            <option value="上司">上司</option>
+                            <option value="同僚">同僚</option>
+                            <option value="部下">部下</option>
+                            <option value="顧客">顧客</option>
+                            <option value="取引先">取引先</option>
+                            <option value="その他">その他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>REFERENCE IMAGE</label>
+                        <div class="upload-area" id="upload-area">
+                            <input type="file" id="avatar-file-input" accept="image/*" class="file-input-hidden">
+                            <div class="upload-placeholder" id="upload-placeholder">
+                                <div class="upload-icon">&#x1F4F7;</div>
+                                <div class="upload-text">画像をアップロード</div>
+                                <div class="upload-hint">クリックまたはドラッグ&ドロップ</div>
+                            </div>
+                            <div class="upload-preview hidden" id="upload-preview">
+                                <img id="upload-preview-img" alt="Preview">
+                                <button class="upload-remove-btn" onclick="removeUpload(event)">&#x2715;</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large btn-full" id="generate-avatar-btn" onclick="generateAvatar()" disabled>
+                        AIでアバターを生成
+                    </button>
+                </div>
+                <div class="avatar-loading hidden" id="avatar-loading">
+                    <div class="loading-ring"><div class="loading-ring-inner"></div></div>
+                    <div class="loading-status" id="loading-text">AIが顔の特徴を解析中...</div>
+                    <div class="loading-bar-track"><div class="loading-bar-fill" id="loading-progress"></div></div>
+                </div>
+                <div class="avatar-result hidden" id="avatar-result">
+                    <div class="avatar-result-frame">
+                        <div class="avatar-result-ring"></div>
+                        <div class="generated-avatar" id="generated-avatar"></div>
+                    </div>
+                    <div class="avatar-result-badge">AI GENERATED</div>
+                    <h3 class="avatar-result-name" id="avatar-result-name">ターゲット名</h3>
+                    <p class="avatar-result-rel" id="avatar-result-rel">関係: 上司</p>
+                    <button class="btn btn-danger btn-large btn-full" onclick="useCreatedTarget()">このターゲットで戦う &#x1F94A;</button>
+                    <button class="btn btn-ghost btn-full" onclick="saveAndBack()">保存してターゲット選択へ</button>
+                </div>
+                <button class="btn btn-ghost back-btn" id="avatar-back-btn" onclick="navigate('target-select')">&#x2190; ターゲット選択に戻る</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Battle Screen ========== -->
+    <div id="screen-battle" class="screen">
+        <div class="battle-arena" id="battle-arena">
+            <!-- Background -->
+            <div class="battle-bg" id="battle-bg"></div>
+            <div class="battle-spotlights"></div>
+            <div class="battle-dust" id="battle-dust"></div>
+            <div class="vignette"></div>
+            <div class="frustration-overlay" id="frustration-overlay"></div>
+
+            <!-- Anger Aura (pre-battle) -->
+            <div class="anger-aura" id="anger-aura"></div>
+
+            <!-- Particle Container -->
+            <div class="particles-container" id="particles-container"></div>
+
+            <!-- Battle HUD -->
+            <div class="battle-hud" id="battle-hud">
+                <div class="hud-top">
+                    <div class="hud-left">
+                        <div class="target-name-hud" id="battle-target-name">TARGET</div>
+                        <div class="round-badge" id="round-label">ROUND 1</div>
+                    </div>
+                    <div class="hud-right">
+                        <div class="hp-bar-container">
+                            <div class="hp-bar-track">
+                                <div class="hp-bar-fill" id="hp-bar"></div>
+                            </div>
+                            <div class="hp-text" id="hp-text">100 / 100</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="combo-display hidden" id="combo-display">
+                    <span class="combo-count" id="combo-count">0</span>
+                    <span class="combo-label">COMBO</span>
+                </div>
+            </div>
+
+            <!-- Parry Warning -->
+            <div class="parry-warning hidden" id="parry-warning">
+                <div class="parry-warning-text">COUNTER!</div>
+                <div class="parry-hint">SPACE で弾き返せ！</div>
+            </div>
+
+            <!-- Enemy -->
+            <div class="enemy-container" id="enemy-container">
+                <div class="enemy-speech hidden" id="enemy-speech"></div>
+                <div class="enemy-wrapper" id="enemy-wrapper">
+                    <img class="enemy-img" id="enemy-img" src="enemy.png" alt="Target">
+                </div>
+            </div>
+
+            <!-- Punch Trail Container -->
+            <div class="punch-trail-container" id="punch-trail-container"></div>
+
+            <!-- Damage numbers -->
+            <div class="damage-numbers" id="damage-numbers"></div>
+
+            <!-- Gloves -->
+            <div class="glove glove-left" id="glove-left">
+                <img src="glove_left.png" alt="Left Glove" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="glove-fallback glove-fallback-left"></div>
+                <div class="glove-aura" id="glove-aura-left"></div>
+            </div>
+            <div class="glove glove-right" id="glove-right">
+                <img src="glove_right.png" alt="Right Glove" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="glove-fallback glove-fallback-right"></div>
+                <div class="glove-aura" id="glove-aura-right"></div>
+            </div>
+
+            <!-- Screen flash effect -->
+            <div class="screen-flash" id="screen-flash"></div>
+
+            <!-- Hit Stop overlay -->
+            <div class="hitstop-overlay hidden" id="hitstop-overlay"></div>
+
+            <!-- Pre-battle: Anger Buildup Overlay -->
+            <div class="battle-overlay hidden" id="prebattle-overlay">
+                <div class="prebattle-sequence" id="prebattle-sequence">
+                    <div class="prebattle-speech" id="prebattle-speech"></div>
+                    <div class="anger-meter-container">
+                        <div class="anger-meter-label">ANGER</div>
+                        <div class="anger-meter-track">
+                            <div class="anger-meter-fill" id="anger-meter-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Countdown Overlay -->
+            <div class="battle-overlay hidden" id="countdown-overlay">
+                <div class="countdown-number" id="countdown-number">3</div>
+            </div>
+
+            <!-- KO Overlay -->
+            <div class="battle-overlay hidden" id="ko-overlay">
+                <div class="ko-text">参りました、、</div>
+            </div>
+
+            <!-- Result Overlay -->
+            <div class="battle-overlay hidden" id="result-overlay">
+                <div class="result-card">
+                    <h2 class="result-title">K.O.!!</h2>
+                    <div class="result-divider"></div>
+                    <div class="result-stats">
+                        <div class="result-item">
+                            <span class="result-label">獲得XP</span>
+                            <span class="result-value" id="result-xp">+150</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">最大コンボ</span>
+                            <span class="result-value" id="result-combo">25</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">発散重量</span>
+                            <span class="result-value" id="result-weight">0 kg</span>
+                        </div>
+                        <div class="result-item">
+                            <span class="result-label">パリィ成功</span>
+                            <span class="result-value" id="result-parry">0</span>
+                        </div>
+                        <div class="result-item hidden" id="levelup-display">
+                            <span class="result-label levelup-label">LEVEL UP!</span>
+                            <span class="result-value" id="result-level">Lv.2</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger btn-large" onclick="nextRound()">
+                        次の日へ（HP 1.5倍）&#9654;
+                    </button>
+                    <button class="btn btn-ghost btn-med" onclick="exitBattle()">
+                        マイページへ戻る
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controls hint -->
+            <div class="controls-hint" id="controls-hint">
+                <div class="key-hint"><kbd>W</kbd><span>ストレート</span></div>
+                <div class="key-hint"><kbd>A</kbd><span>左ボディ</span></div>
+                <div class="key-hint"><kbd>S</kbd><span>アッパー</span></div>
+                <div class="key-hint"><kbd>D</kbd><span>右ボディ</span></div>
+                <div class="key-hint key-hint-parry"><kbd>SPACE</kbd><span>パリィ</span></div>
+            </div>
+
+            <!-- Exit button -->
+            <button class="battle-exit-btn" id="battle-exit-btn" onclick="exitBattle()" title="退出">&#x2715;</button>
+        </div>
+    </div>
+
+    <!-- ========== Gym Shop Screen ========== -->
+    <div id="screen-gym-shop" class="screen">
+        <div class="shop-scroll">
+            <div class="shop-container">
+                <h2 class="section-title">GYM SHOP</h2>
+                <p class="section-desc">XPを消費してジムをアップグレード</p>
+
+                <div class="shop-xp-display">
+                    <span class="shop-xp-label">所持XP:</span>
+                    <span class="shop-xp-value" id="shop-xp-value">0</span>
+                </div>
+
+                <div class="shop-grid" id="shop-grid">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Ranking Screen ========== -->
+    <div id="screen-ranking" class="screen">
+        <div class="ranking-scroll">
+            <div class="ranking-container">
+                <h2 class="section-title">RANKING</h2>
+                <p class="section-desc">最強のストレスバスターは誰だ</p>
+                <div class="ranking-list" id="ranking-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== Sports Day Event Screen ========== -->
+    <div id="screen-event" class="screen">
+        <div class="event-scroll">
+            <div class="event-container">
+                <!-- Event Banner -->
+                <div class="event-banner">
+                    <div class="event-banner-bg"></div>
+                    <div class="event-banner-content">
+                        <div class="event-badge">SPECIAL EVENT</div>
+                        <h2 class="event-title">&#x1F3C6; 大運動会 SPORTS DAY</h2>
+                        <p class="event-subtitle">チーム対抗ストレスバトル</p>
+                        <div class="event-timer" id="event-timer">
+                            <span class="event-timer-label">残り時間</span>
+                            <span class="event-timer-value" id="event-timer-value">02:23:45</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Selection -->
+                <div class="team-select-section" id="team-select-section">
+                    <p class="team-select-title">チームを選べ！</p>
+                    <div class="team-select-grid">
+                        <button class="team-card team-red" id="team-red-btn" onclick="joinTeam('red')">
+                            <div class="team-emoji">&#x1F525;</div>
+                            <div class="team-name">RED FLAMES</div>
+                            <div class="team-members" id="team-red-members">128人参加中</div>
+                        </button>
+                        <div class="team-vs">VS</div>
+                        <button class="team-card team-blue" id="team-blue-btn" onclick="joinTeam('blue')">
+                            <div class="team-emoji">&#x1F4A7;</div>
+                            <div class="team-name">BLUE STORM</div>
+                            <div class="team-members" id="team-blue-members">135人参加中</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Team Battle Gauge -->
+                <div class="team-gauge-section">
+                    <div class="team-gauge-header">
+                        <span class="team-gauge-label team-gauge-red">RED</span>
+                        <span class="team-gauge-title">TEAM BATTLE</span>
+                        <span class="team-gauge-label team-gauge-blue">BLUE</span>
+                    </div>
+                    <div class="team-gauge-track">
+                        <div class="team-gauge-fill-red" id="team-gauge-red" style="width:48%"></div>
+                        <div class="team-gauge-fill-blue" id="team-gauge-blue" style="width:52%"></div>
+                    </div>
+                    <div class="team-gauge-scores">
+                        <span class="team-score-red" id="team-score-red">482,350</span>
+                        <span class="team-score-blue" id="team-score-blue">521,200</span>
+                    </div>
+                </div>
+
+                <!-- My Contribution -->
+                <div class="event-contribution" id="event-contribution">
+                    <div class="contrib-header">MY CONTRIBUTION</div>
+                    <div class="contrib-grid">
+                        <div class="contrib-item">
+                            <div class="contrib-value" id="contrib-damage">0</div>
+                            <div class="contrib-label">ダメージ</div>
+                        </div>
+                        <div class="contrib-item">
+                            <div class="contrib-value" id="contrib-ko">0</div>
+                            <div class="contrib-label">KO数</div>
+                        </div>
+                        <div class="contrib-item">
+                            <div class="contrib-value" id="contrib-rank">--</div>
+                            <div class="contrib-label">チーム内順位</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Raid Boss Section -->
+                <div class="raid-boss-section" id="raid-boss-section">
+                    <div class="raid-boss-header">
+                        <div class="raid-boss-badge">RAID BOSS</div>
+                        <h3 class="raid-boss-title">&#x1F47E; &#x5DE8;&#x5927;&#x30BF;&#x30FC;&#x30B2;&#x30C3;&#x30C8;</h3>
+                    </div>
+                    <div class="raid-boss-body">
+                        <div class="raid-boss-avatar">
+                            <div class="raid-boss-icon">&#x1F47E;</div>
+                            <div class="raid-boss-pulse-ring"></div>
+                        </div>
+                        <div class="raid-boss-info">
+                            <div class="raid-boss-name" id="raid-boss-name">&#x30E1;&#x30AC;&#x30B9;&#x30C8;&#x30EC;&#x30B9;</div>
+                            <div class="raid-boss-hp-label">TOTAL HP</div>
+                            <div class="raid-boss-hp-track">
+                                <div class="raid-boss-hp-fill" id="raid-boss-hp-fill" style="width:73%"></div>
+                            </div>
+                            <div class="raid-boss-hp-text">
+                                <span id="raid-boss-hp-current">730,000</span> / <span id="raid-boss-hp-max">1,000,000</span> kg
+                            </div>
+                        </div>
+                    </div>
+                    <div class="raid-boss-teams">
+                        <div class="raid-team-col raid-team-red">
+                            <div class="raid-team-label">&#x1F525; RED FLAMES</div>
+                            <div class="raid-team-damage" id="raid-red-damage">142,350 kg</div>
+                        </div>
+                        <div class="raid-team-vs">VS</div>
+                        <div class="raid-team-col raid-team-blue">
+                            <div class="raid-team-label">&#x1F4A7; BLUE STORM</div>
+                            <div class="raid-team-damage" id="raid-blue-damage">127,650 kg</div>
+                        </div>
+                    </div>
+                    <div class="raid-boss-contrib">
+                        <div class="raid-contrib-label">MY TOTAL WEIGHT</div>
+                        <div class="raid-contrib-value" id="raid-my-weight">0 kg</div>
+                    </div>
+                </div>
+
+                <!-- Event Leaderboard -->
+                <div class="event-leaderboard">
+                    <div class="event-lb-header">TEAM LEADERBOARD</div>
+                    <div class="event-lb-list" id="event-lb-list">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Event Battle Button -->
+                <button class="btn btn-danger btn-large pulse-glow" id="event-battle-btn" onclick="startEventBattle()" disabled>
+                    &#x1F94A; イベントバトルに参加
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
